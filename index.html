@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efff">
+  <meta name="description" content="Search a sample directory of 600 fictional Indian companies by current name, former name or Corporate Identification Number. Filter by state and status.">
+  <title>Company search · FileSure</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/DMSans_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./companies.js"></script>
+  <script defer src="./search.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M9.3 9a2.75 2.75 0 1 1 4.4 2.15c-1.45 1-1.7 1.6-1.7 2.25M12 16.8h.01" stroke-width="2"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5.4 5A2 2 0 0 1 7.4 3h9.2a2 2 0 0 1 2 2v16L12 16.6 5.4 21Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="m16.2 16.2 5 5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.6 10c0 5.5-7.6 12-7.6 12S4.4 15.5 4.4 10a7.6 7.6 0 1 1 15.2 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="i-status" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15.5 5V4.5A1.5 1.5 0 0 0 14 3H5a2 2 0 0 0-2 2v9a1.5 1.5 0 0 0 1.5 1.5H5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h6"/></symbol>
+    <symbol id="i-empty" viewBox="0 0 24 24"><path d="M9 8l4 4m0-4-4 4"/><circle cx="11" cy="10" r="8"/><path d="m16.5 16 5.5 5.5"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M2 21h20M4 21V4l10-2v19m0-13 6 1v12M8 7h2M8 11h2m-2 4h2m7-2h.1M17 17h.1"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14.3 2 4 14h7l-1.3 8L20 10h-7Z"/></symbol>
+    <symbol id="i-health" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></symbol>
+    <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v18m-4-18v5a4 4 0 0 0 8 0V3m9 18V3c-4 1-5 6-5 11h5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20C5 14 10 12 14 9M6 16C2 8 8 5 14 5c3-.1 5-1 6-2C22 14 16 22 6 16Z"/></symbol>
+    <symbol id="i-steel" viewBox="0 0 24 24"><path d="M3 21V3h4l1 10 6-5v5l7-5v13ZM7 17h1m4 0h1m4 0h1"/></symbol>
+    <symbol id="i-trade" viewBox="0 0 24 24"><path d="M3 20h18M5 16v-5m6 5V7m6 9V3"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12L3 7m9 5 9-5M8 4.5l9 5V13"/></symbol>
+    <symbol id="i-lab" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L3.5 19a1.4 1.4 0 0 0 1.2 2h14.6a1.4 1.4 0 0 0 1.2-2L14 10V3M7 15h10"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M4 17H2V5h12v12H8m6-9h4l4 5v4h-2m-4 0h-2"/><circle cx="6" cy="17.5" r="2.3"/><circle cx="18" cy="17.5" r="2.3"/></symbol>
+    <symbol id="i-textile" viewBox="0 0 24 24"><path d="M9 3c.5 3 5.5 3 6 0l7 3-2 6-3-1v10H7V11l-3 1-2-6Z"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="wrap bar-inner">
+      <a href="./index.html" class="brand" aria-label="FileSure home"><img src="./assets/mark.svg" width="36" height="36" alt="">FILESURE</a>
+      <nav aria-label="Directory tools">
+        <button type="button" id="saved" class="tool" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg>Saved<span id="saved-count" hidden>0</span></button>
+        <span class="divider"></span>
+        <button type="button" id="tips-open" class="tool" aria-label="Search tips" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg><span>Search tips</span></button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <div class="intro">
+          <img class="skyline" src="./assets/skyline.svg" alt="" width="650" height="190">
+          <div class="intro-copy">
+            <h1 id="page-title">Company search</h1>
+            <p id="intro-text">Find a company by its current name, former name or CIN.</p>
+          </div>
+        </div>
+        <form id="search-form" role="search" autocomplete="off">
+          <div class="query">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="query" aria-label="Company name, old name or company number (CIN)" aria-controls="records" type="search" spellcheck="false" autocapitalize="off" enterkeyhint="search" placeholder="Name, old name or CIN">
+            <button type="button" class="square" id="clear-query" aria-label="Clear search text" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+          <label class="filter" for="state">
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <select id="state" aria-label="State"><option value="">All states</option></select>
+            <svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg>
+          </label>
+          <label class="filter" for="status">
+            <svg class="icon" aria-hidden="true"><use href="#i-status"/></svg>
+            <select id="status" aria-label="Status"><option value="">All statuses</option></select>
+            <svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg>
+          </label>
+          <button type="submit" class="primary" id="submit-search">Search</button>
+        </form>
+      </div>
+    </section>
+    <section class="wrap directory" aria-labelledby="result-count">
+      <div class="result-bar">
+        <div class="result-left">
+          <h2 id="result-count" aria-live="polite" aria-atomic="true">Loading companies…</h2>
+          <button type="button" id="reset" class="link" hidden>Clear all</button>
+        </div>
+        <label class="sort" id="sort-label" for="sort">
+          <svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg>
+          <span id="sort-text">Newest first</span>
+          <select id="sort" aria-label="Sort results">
+            <option value="relevance">Best match</option>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="name">Name A–Z</option>
+            <option value="capital">Highest capital</option>
+          </select>
+          <svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg>
+        </label>
+      </div>
+      <div id="active-filters" hidden></div>
+      <div class="panel" id="records">
+        <div id="list" role="table" aria-label="Companies">
+          <div class="row table-head" role="row">
+            <span role="columnheader">Company name &amp; CIN</span>
+            <span role="columnheader">State</span>
+            <span role="columnheader">Status</span>
+            <span role="columnheader">Incorporated</span>
+            <span role="columnheader" class="amount">Paid-up capital</span>
+            <span role="columnheader" class="visually-hidden">Save</span>
+          </div>
+          <div id="companies" role="rowgroup"></div>
+        </div>
+        <nav id="pages" aria-label="Results pages" hidden></nav>
+        <div id="empty" hidden>
+          <div class="empty-icon"><svg class="icon" aria-hidden="true"><use id="empty-symbol" href="#i-empty"/></svg></div>
+          <h3 id="empty-title"></h3>
+          <p id="empty-body"></p>
+          <button type="button" id="recover" class="secondary">Clear all</button>
+        </div>
+        <noscript>Enable JavaScript to search the company directory.</noscript>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>FileSure &middot; Sample directory of 600 fictional companies</span><a href="#page-title">Back to top</a></footer>
+  <dialog id="details" aria-labelledby="company-title">
+    <div class="dialog-head"><span>Company details</span><button type="button" class="square close" aria-label="Close details" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div id="company-info"></div>
+  </dialog>
+  <dialog id="tips" aria-labelledby="tips-title">
+    <div class="dialog-head"><h2 id="tips-title">Search tips</h2><button type="button" class="square close" aria-label="Close search tips" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p>Choose an example to try it in the full directory.</p>
+    <div class="examples">
+      <button type="button" data-example="Manthn Logistics"><strong>Manthn Logistics</strong><span>A small spelling mistake can still find Manthan Logistics.</span></button>
+      <button type="button" data-example="Everline Foods Pvt Ltd"><strong>Everline Foods Pvt Ltd</strong><span>A former name brings up the current company.</span></button>
+      <button type="button" data-example="U91543WB1991PTC100411"><strong>U91543WB1991PTC100411</strong><span>Use the Corporate Identification Number (CIN) to find one record.</span></button>
+      <button type="button" data-example="Manthan Logistics" data-state="Telangana" data-status="Active"><strong>Manthan Logistics · Telangana</strong><span>Two active companies share this name. Compare their dates and CINs.</span></button>
+    </div>
+    <p class="tip-note">Bookmarks stay in this browser. Select a company name to see its full record.</p>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
